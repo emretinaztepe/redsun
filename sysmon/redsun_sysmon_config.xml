@@ -1,0 +1,22 @@
+<Sysmon schemaversion="4.90">
+  <EventFiltering>
+    <FileCreate onmatch="include">
+      <Rule name="RedSun - Defender writes executable-like file into System32" groupRelation="and">
+        <Image condition="end with">\MsMpEng.exe</Image>
+        <TargetFilename condition="begin with">C:\Windows\System32\</TargetFilename>
+        <TargetFilename condition="contains any">.exe;.dll;.cpl;.scr;.com;.ocx;.sys;.efi;.bat;.cmd;.ps1;.vbs;.js;.jse;.wsf;.hta</TargetFilename>
+      </Rule>
+      <Rule name="RedSun - Defender rewrites executable-like file into user profile paths" groupRelation="and">
+        <Image condition="end with">\MsMpEng.exe</Image>
+        <TargetFilename condition="begin with">C:\Users\</TargetFilename>
+        <TargetFilename condition="contains any">.exe;.dll;.cpl;.scr;.com;.ocx;.sys;.efi;.bat;.cmd;.ps1;.vbs;.js;.jse;.wsf;.hta</TargetFilename>
+      </Rule>
+    </FileCreate>
+    <ProcessCreate onmatch="include">
+      <Rule name="RedSun - Executable-like process launch from System32" groupRelation="and">
+        <Image condition="begin with">C:\Windows\System32\</Image>
+        <Image condition="contains any">.exe;.com;.bat;.cmd;.ps1;.vbs;.js;.jse;.wsf;.hta</Image>
+      </Rule>
+    </ProcessCreate>
+  </EventFiltering>
+</Sysmon>

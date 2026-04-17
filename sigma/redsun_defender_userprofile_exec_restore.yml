@@ -1,0 +1,40 @@
+title: Windows Defender Rewrites Executable-Like File Into User Profile Path
+id: 4e88422d-fb9b-4b17-9c4d-52d7dd89f364
+status: stable
+description: Detects Microsoft Defender's engine process writing executable-like files back into user profile locations, a high-signal precursor or failed attempt consistent with RedSun-style abuse.
+author: Binalyze Fleet AI
+date: 2026-04-17
+references:
+  - https://www.cloudsek.com/blog/redsun-windows-0day-when-defender-becomes-the-attacker
+  - https://github.com/Nightmare-Eclipse/RedSun
+tags:
+  - attack.t1068
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_image:
+    Image|endswith: '\MsMpEng.exe'
+  selection_path:
+    TargetFilename|startswith: 'C:\Users\'
+    TargetFilename|endswith:
+      - '.exe'
+      - '.dll'
+      - '.cpl'
+      - '.scr'
+      - '.com'
+      - '.ocx'
+      - '.sys'
+      - '.efi'
+      - '.bat'
+      - '.cmd'
+      - '.ps1'
+      - '.vbs'
+      - '.js'
+      - '.jse'
+      - '.wsf'
+      - '.hta'
+  condition: selection_image and selection_path
+falsepositives:
+  - Rare administrator-initiated restore of a quarantined executable back into a user's profile.
+level: high

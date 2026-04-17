@@ -1,0 +1,1 @@
+Image="*\\MsMpEng.exe" TargetFilename="C:\\Users\\*" TargetFilename IN ("*.exe", "*.dll", "*.cpl", "*.scr", "*.com", "*.ocx", "*.sys", "*.efi", "*.bat", "*.cmd", "*.ps1", "*.vbs", "*.js", "*.jse", "*.wsf", "*.hta")

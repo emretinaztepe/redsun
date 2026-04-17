@@ -1,0 +1,25 @@
+=== Sigma Validate & Convert ===
+
+Rule: deliverables/RedSun-Rules/sigma/redsun_defender_system32_exec_write.yml
+Validation: PASS
+=== Summary ===
+Found 0 errors, 0 condition errors and 0 issues.
+No rule errors found.
+No condition errors found.
+No validation issues found.
+Parsing Sigma rules
+Checking Sigma rules
+
+--- SPLUNK Conversion ---
+Status: OK
+Image="*\\MsMpEng.exe" TargetFilename="C:\\Windows\\System32\\*" TargetFilename IN ("*.exe", "*.dll", "*.cpl", "*.scr", "*.com", "*.ocx", "*.sys", "*.efi", "*.bat", "*.cmd", "*.ps1", "*.vbs", "*.js", "*.jse", "*.wsf", "*.hta")
+Parsing Sigma rules
+
+--- KUSTO Conversion ---
+Status: OK
+Image endswith "\\MsMpEng.exe" and (TargetFilename startswith "C:\\Windows\\System32\\" and (TargetFilename endswith ".exe" or TargetFilename endswith ".dll" or TargetFilename endswith ".cpl" or TargetFilename endswith ".scr" or TargetFilename endswith ".com" or TargetFilename endswith ".ocx" or TargetFilename endswith ".sys" or TargetFilename endswith ".efi" or TargetFilename endswith ".bat" or TargetFilename endswith ".cmd" or TargetFilename endswith ".ps1" or TargetFilename endswith ".vbs" or TargetFilename endswith ".js" or TargetFilename endswith ".jse" or TargetFilename endswith ".wsf" or TargetFilename endswith ".hta"))
+Parsing Sigma rules
+
+--- JSONL Test: deliverables/RedSun-Rules/tests/redsun_sigma_test_events.jsonl ---
+Events: 5  |  Matches: 1
+  line 1 | ? | ? | ? 11 | 

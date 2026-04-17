@@ -1,0 +1,40 @@
+title: Windows Defender Writes Executable-Like File Into System32
+id: 9f0ef1a4-4f5b-4c1e-92ba-6f6714d4f451
+status: stable
+description: Detects Microsoft Defender's engine process creating executable-like files directly under C:\Windows\System32, a strong indicator of RedSun-style abuse of Defender remediation write-back behavior.
+author: Binalyze Fleet AI
+date: 2026-04-17
+references:
+  - https://www.cloudsek.com/blog/redsun-windows-0day-when-defender-becomes-the-attacker
+  - https://github.com/Nightmare-Eclipse/RedSun
+tags:
+  - attack.t1068
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_image:
+    Image|endswith: '\MsMpEng.exe'
+  selection_path:
+    TargetFilename|startswith: 'C:\Windows\System32\'
+    TargetFilename|endswith:
+      - '.exe'
+      - '.dll'
+      - '.cpl'
+      - '.scr'
+      - '.com'
+      - '.ocx'
+      - '.sys'
+      - '.efi'
+      - '.bat'
+      - '.cmd'
+      - '.ps1'
+      - '.vbs'
+      - '.js'
+      - '.jse'
+      - '.wsf'
+      - '.hta'
+  condition: selection_image and selection_path
+falsepositives:
+  - Extremely rare. Investigate any match because Defender remediation should not create executable-like files directly in System32.
+level: critical
